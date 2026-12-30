@@ -1,0 +1,32 @@
+name: Post due reels
+on:
+  schedule:
+    - cron: "7,37 * * * *"      # twice an hour; GitHub can start a few minutes late
+  workflow_dispatch:
+concurrency:
+  group: publish                # never two at once
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python ig.py publish-due
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USERNAME: ${{ vars.IG_USERNAME }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+      - name: Save what was posted
+        if: always()
+        run: |
+          git add state/published.json
+          git diff --cached --quiet && exit 0
+          git config user.name "reel-scheduler"
+          git config user.email "reel-scheduler@users.noreply.github.com"
+          git commit -m "Record posted reels"
+          git pull --rebase && git push
