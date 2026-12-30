@@ -9,8 +9,9 @@ GitHub runs the schedule, so your laptop can be off. You approve each reel once;
 
 ### 1. Make the Meta app
 1. Go to https://developers.facebook.com/apps and create an app. Choose the **Business** type.
-2. Add **Instagram**, then open **API setup with Instagram business login**.
-3. Next to @downhole_decoded, press **Generate token**, log in and copy the token. It lasts 60 days.
+2. Add **Instagram**, then open **API setup with Unified login**.
+3. Next to @downhole_decoded, press **Generate token**, log in and copy the token. It starts with `EAA`.
+   Under "Configure your app", **Preview** shows when it expires. Ours says never, so there is nothing to renew.
    If the account isn't listed, add it on that page first. It must be a Creator or Business account.
 
 You don't need App Review while the app only serves your own account.
@@ -33,12 +34,7 @@ Settings > Secrets and variables > Actions:
 | Variables | `IG_USERNAME` | `downhole_decoded` |
 | Variables | `MEDIA_BASE_URL` | `https://YOUR-GITHUB-NAME.github.io/downhole-decoded` |
 
-### 5. Let the key renew itself
-The key stops working after 60 days unless it is renewed. A weekly job does that, and needs permission to save the new one:
-create a fine-grained GitHub token for **this repository only** with **Secrets: read and write**, and save it as the secret `SECRETS_WRITER`.
-That token has an expiry date too, so put it in your calendar.
-
-### 6. Check it on your computer
+### 5. Check it on your computer
 Copy `.env.example` to `.env`, fill it in, then run `python ig.py check` (Python 3.11 or later).
 
 ## Every week
@@ -51,6 +47,8 @@ A reel more than 24 hours late is skipped, not posted at a strange time.
 To cancel a reel, remove its row and push before its time. A posted reel can only be deleted in the Instagram app.
 
 ## Good to know
+- `python ig.py stats` needs one more permission, `instagram_manage_insights`: add it with **Edit permissions** on the same Meta page, then generate a new token.
+- Because the key doesn't expire, a leaked one keeps working. If that happens, remove the app in Meta Business settings and make a new key.
 - GitHub's timer can run late, and pauses in a public repository with no activity for 60 days.
 - The API can't add Instagram's trending audio, change the bio or change the profile picture.
 - Tested against a pretend Instagram (`python -m unittest tests/test_ig.py`), not yet with a real key.

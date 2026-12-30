@@ -10,7 +10,7 @@ import ig
 KEY = "TESTKEY123"
 
 class Fake(BaseHTTPRequestHandler):
-    log, live, status, user = [], [], ["IN_PROGRESS", "FINISHED"], "downhole_decoded"
+    log, live, status, accounts = [], [], ["IN_PROGRESS", "FINISHED"], [("77", "downhole_decoded")]
     def log_message(self, *a): pass
     def send(self, d, code=200):
         b = json.dumps(d).encode(); self.send_response(code); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
@@ -22,12 +22,11 @@ class Fake(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlparse(self.path); q = dict(urllib.parse.parse_qsl(u.query)); C = type(self)
         if q.get("access_token") != KEY: return self.send({"error": {"message": f"bad key {q.get('access_token')}"}}, 400)
-        p = u.path.removeprefix("/v26.0")
-        if p == "/me": return self.send({"user_id": "77", "username": C.user})
+        p = u.path.removeprefix("/v27.0")
+        if p == "/me/assigned_instagram_accounts": return self.send({"data": [{"id": n, "username": u} for n, u in C.accounts]})
         if p == "/77/media": return self.send({"data": C.live})
         if p == "/box1": return self.send({"status_code": C.status.pop(0) if len(C.status) > 1 else C.status[0]})
         if p == "/media1": return self.send({"permalink": "https://www.instagram.com/reel/x/"})
-        if p == "/refresh_access_token": return self.send({"access_token": "NEWKEY", "expires_in": 5183944})
         self.send({"error": {"message": "unknown " + p}}, 404)
     def do_POST(self):
         q = dict(urllib.parse.parse_qsl(self.rfile.read(int(self.headers["Content-Length"])).decode())); C = type(self); C.log.append((self.path, q))
@@ -38,7 +37,7 @@ class Fake(BaseHTTPRequestHandler):
 class Flow(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); ig.ROOT = Path(self.tmp.name); ig.POLL_SECONDS = 0
-        Fake.log, Fake.live, Fake.status, Fake.user = [], [], ["IN_PROGRESS", "FINISHED"], "downhole_decoded"
+        Fake.log, Fake.live, Fake.status, Fake.accounts = [], [], ["IN_PROGRESS", "FINISHED"], [("77", "downhole_decoded")]
         self.srv = HTTPServer(("127.0.0.1", 0), Fake); threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{self.srv.server_port}"
         self.env = mock.patch.dict(os.environ, {"IG_API_BASE": base, "MEDIA_BASE_URL": base + "/files", "IG_ACCESS_TOKEN": KEY, "IG_USERNAME": "downhole_decoded"}); self.env.start()
@@ -66,7 +65,16 @@ class Flow(unittest.TestCase):
     def test_lost_note_does_not_post_twice(self):
         self.approve(); ig.cmd_publish_due(); ig.write_json("published.json", {}); ig.cmd_publish_due(); self.assertEqual(len(self.posted()), 1)
     def test_wrong_account_stops(self):
-        self.approve(); Fake.user = "some_other_account"
+        self.approve()
+        for accounts in ([("88", "some_other_account")], []):
+            Fake.accounts = accounts
+            with self.assertRaises(ig.Stop): ig.cmd_publish_due()
+        self.assertEqual(Fake.log, [])
+    def test_picks_the_right_account_of_several(self):
+        self.approve(); Fake.accounts = [("88", "some_other_account"), ("77", "downhole_decoded")]; ig.cmd_publish_due()
+        self.assertEqual([p for p, _ in Fake.log], ["/v27.0/77/media", "/v27.0/77/media_publish"])
+    def test_no_username_stops(self):
+        self.approve(); os.environ["IG_USERNAME"] = ""
         with self.assertRaises(ig.Stop): ig.cmd_publish_due()
         self.assertEqual(Fake.log, [])
     def test_processing_error_is_not_published(self):
@@ -77,9 +85,6 @@ class Flow(unittest.TestCase):
         os.environ["IG_ACCESS_TOKEN"] = "WRONGKEY"
         with self.assertRaises(ig.Stop) as e: ig.me()
         self.assertNotIn("WRONGKEY", str(e.exception))
-    def test_refresh_saves_key(self):
-        (ig.ROOT / ".env").write_text("IG_ACCESS_TOKEN=old\nIG_USERNAME=x\n"); ig.cmd_refresh()
-        self.assertEqual((ig.ROOT / ".env").read_text(), "IG_ACCESS_TOKEN=NEWKEY\nIG_USERNAME=x\n")
     def test_approval_needs_a_person(self):
         self.calendar(60)
         with mock.patch("sys.stdin.isatty", return_value=False), self.assertRaises(ig.Stop): ig.cmd_approve("001")

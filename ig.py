@@ -6,7 +6,6 @@
   python ig.py approve 001      review one reel and approve it (a person does this)
   python ig.py publish-due      post approved reels whose time has come
   python ig.py stats            views, reach, likes, saves and shares per reel
-  python ig.py refresh          get a new 60-day key
 
 Python 3.11+, no packages to install.
 """
@@ -39,9 +38,10 @@ def token():
     return t
 
 
-def api(method, path, versioned=True, **params):
-    base = os.environ.get("IG_API_BASE", "https://graph.instagram.com")
-    url = f"{base}/{'v26.0/' if versioned else ''}{path}"
+def api(method, path, **params):
+    """Meta's "Unified login" API. Keys start with EAA; the older graph.instagram.com keys (IGAA) don't work here."""
+    base = os.environ.get("IG_API_BASE", "https://graph.facebook.com")
+    url = f"{base}/v27.0/{path}"
     data = urllib.parse.urlencode({**params, "access_token": token()})
     req = (urllib.request.Request(url, data=data.encode(), method="POST") if method == "POST"
            else urllib.request.Request(f"{url}?{data}"))
@@ -135,12 +135,16 @@ def state_of(r, approvals, published, now):
 
 
 def me():
-    d = api("GET", "me", fields="user_id,username")
-    d = d["data"][0] if isinstance(d.get("data"), list) else d
+    """The Instagram account this key may post to. With this kind of key, /me is not the Instagram account."""
     want = os.environ.get("IG_USERNAME", "")
-    if want and d["username"] != want:
-        raise Stop(f"This key belongs to @{d['username']}, not @{want}. Nothing was done.")
-    return d
+    if not want:
+        raise Stop("IG_USERNAME is empty. Set it to the account to post to.")
+    found = api("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+    for a in found:
+        if a["username"] == want:
+            return {"user_id": a["id"], "username": a["username"]}
+    names = ", ".join("@" + a["username"] for a in found) or "no Instagram account"
+    raise Stop(f"This key belongs to {names}, not @{want}. Nothing was done.")
 
 
 def cmd_check():
@@ -254,23 +258,9 @@ def cmd_stats():
         print(id_, "  ".join(f"{m['name']} {m['values'][0]['value']}" for m in d), p.get("link", ""))
 
 
-def cmd_refresh():
-    """Writes the new key to .env, or to a file named in NEW_TOKEN_FILE. Never prints it."""
-    d = api("GET", "refresh_access_token", versioned=False, grant_type="ig_refresh_token")
-    days, target = d["expires_in"] // 86400, os.environ.get("NEW_TOKEN_FILE")
-    if target:
-        Path(target).write_text(d["access_token"], encoding="utf-8")
-    else:
-        f = ROOT / ".env"
-        if not f.exists(): raise Stop("There is no .env to save the new key in.")
-        text = re.sub(r"(?m)^IG_ACCESS_TOKEN=.*$", lambda _: "IG_ACCESS_TOKEN=" + d["access_token"], f.read_text(encoding="utf-8"))
-        f.write_text(text, encoding="utf-8")
-    print(f"New key saved. It lasts {days} days.")
-
-
 def main(argv):
     load_env()
-    cmds = {"check": cmd_check, "list": cmd_list, "publish-due": cmd_publish_due, "stats": cmd_stats, "refresh": cmd_refresh}
+    cmds = {"check": cmd_check, "list": cmd_list, "publish-due": cmd_publish_due, "stats": cmd_stats}
     if len(argv) == 2 and argv[0] == "approve": cmd_approve(argv[1])
     elif len(argv) == 1 and argv[0] in cmds: cmds[argv[0]]()
     else: print(__doc__); return 2

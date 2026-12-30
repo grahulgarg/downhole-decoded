@@ -7,9 +7,10 @@ Instagram: @downhole_decoded. This folder makes the reels and posts them on a sc
 - Reel 001 (perforation, 69 s) is finished and **not posted**. 3 January 19:00 IST in the calendar is a suggestion.
 - The owner liked its caption. With this system the custom cover works too.
 - Reels 002 to 005 are ideas only.
-- Not done yet: Meta app, GitHub repository, keys, and the profile picture and bio (the owner sets those in the app).
-  Picture: `media/downhole_decoded_profile.png`. Name: `Downhole Decoded | Oil & Gas`. Bio:
-  "How oil & gas really works 🛢️ / Real engineering. Questionable jokes. / Starring Kevin, an oil drop with no elbows."
+- Done: Meta app, GitHub repository, Pages, keys, profile picture and bio.
+- The Meta app uses "Unified login" (graph.facebook.com, keys start with EAA, no expiry). Meta doesn't offer the older
+  Instagram login (IGAA keys) to new apps.
+- Not done yet: the owner's approval of reel 001, and a first real post.
 - vidIQ is also connected to this account, for stats. Don't schedule the same reel in both places.
 
 ## Rules
