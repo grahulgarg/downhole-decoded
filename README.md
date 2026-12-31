@@ -37,10 +37,13 @@ Settings > Secrets and variables > Actions:
 ### 5. Check it on your computer
 Copy `.env.example` to `.env`, fill it in, then run `python ig.py check` (Python 3.11 or later).
 
-## Every week
-1. Add the reel's files, and fill in its row in `calendar.csv`. Times include the zone: `2027-01-03T19:00+05:30`.
-2. `python ig.py approve 001` shows the video path, cover, caption and time, and asks you to confirm.
-3. Commit and push. The reel posts within about half an hour of its time.
+## Every day
+1. Claude makes the next reel in the morning, while the Claude app is open and the laptop is awake.
+2. Double-click `approve.cmd`. The film opens. If you like it, type its number; if not, just press Enter and tell Claude what to change.
+3. That's all. The approved reel goes to GitHub, which posts it within about half an hour of its time. The laptop can be off.
+
+By hand: fill in a row in `calendar.csv` (times include the zone, `2027-01-03T19:00+05:30`), run `python ig.py approve 003`, commit and push.
+If you approve too late, `approve.cmd` moves the reel to the next free evening.
 
 Changing the video, cover, caption or time cancels the approval, so you approve again.
 A reel more than 24 hours late is skipped, not posted at a strange time.
@@ -51,7 +54,8 @@ To cancel a reel, remove its row and push before its time. A posted reel can onl
 - Because the key doesn't expire, a leaked one keeps working. If that happens, remove the app in Meta Business settings and make a new key.
 - GitHub's timer can run late, and pauses in a public repository with no activity for 60 days.
 - The API can't add Instagram's trending audio, change the bio or change the profile picture.
-- Tested against a pretend Instagram (`python -m unittest tests/test_ig.py`), not yet with a real key.
-  Run "Post due reels" by hand from the Actions tab the first time and watch the result.
+- Tests: `python -m unittest tests/test_ig.py tests/test_approve.py`. The first real reel was posted on 30 December 2026.
+- Each film adds about 20 MB to the repository's history. Posted films leave `media/` after three days and are kept in `studio/archive/` on the laptop.
+  After roughly half a year of daily reels, start a fresh repository or host `media/` elsewhere.
 
 Meta's documentation: https://developers.facebook.com/documentation/instagram-platform/content-publishing

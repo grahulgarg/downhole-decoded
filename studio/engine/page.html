@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>@font-face{font-family:AB;src:url(/tools/fonts/ArchivoBlack-Regular.ttf)}body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/tools/node_modules/three/build/three.module.js","kit":"/engine/kit.js","poster":"/engine/styles/poster.js","toon":"/engine/styles/toon.js","diorama":"/engine/styles/diorama.js","charts":"/engine/styles/charts.js"}}</script>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+const reel=new URLSearchParams(location.search).get('reel')
+await document.fonts.load('80px AB'); const K=await import('kit'); await K.load(`/${reel}/build/timing.json`)
+const S=await import(`/${reel}/scenes.js`); if(S.init) await S.init()
+const cv=document.getElementById('c'), c=cv.getContext('2d',{willReadFrequently:false})
+window.shot=async(t,q=.95,s=1)=>{
+  c.setTransform(1,0,0,1,0,0); c.globalAlpha=1; c.globalCompositeOperation='source-over'; c.filter='none'; c.fillStyle='#000'; c.fillRect(0,0,1080,1920)
+  if(t==='cover'||t<0) S.cover(c); else { const list=S.scenes.filter(x=>t>=x.from-1e-6&&t<x.to-1e-6); for(const x of list){c.save(); x.draw(c,t,(t-x.from)/(x.to-x.from)); c.restore()} if(!list.length)console.error('nothing is drawn at '+t.toFixed(2)); if(S.captions!==false) K.captions(c,t,S.captions||{}); if(S.finish){c.save();S.finish(c,t);c.restore()} }
+  let out=cv; if(s!==1){out=new OffscreenCanvas(1080*s,1920*s); const o=out.getContext('2d'); o.imageSmoothingQuality='high'; o.drawImage(cv,0,0,1080*s,1920*s)}
+  const b=await(out.convertToBlob?out.convertToBlob({type:'image/jpeg',quality:q}):new Promise(r=>cv.toBlob(r,'image/jpeg',q)))
+  const u=new Uint8Array(await b.arrayBuffer()); let z=''; for(let i=0;i<u.length;i+=32768)z+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(z)}
+window.READY=true
+</script>

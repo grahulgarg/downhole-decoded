@@ -1,0 +1,677 @@
+{
+"music": [
+{
+"from": "start",
+"to": "a2-0.05",
+"style": "drive",
+"bpm": 138
+},
+{
+"from": "a3",
+"to": "a4-0.05",
+"style": "drive",
+"key": 3,
+"bpm": 138
+},
+{
+"from": "a4",
+"to": "a4.end+0.15",
+"style": "elegy"
+},
+{
+"from": "b1",
+"to": "b1:wells-0.1",
+"style": "dread"
+},
+{
+"from": "b1:wells",
+"to": "c1-0.05",
+"style": "sneaky",
+"bpm": 120
+},
+{
+"from": "c1",
+"to": "c2-0.05",
+"style": "drive"
+},
+{
+"from": "c2",
+"to": "c2.end",
+"style": "elegy"
+},
+{
+"from": "c3",
+"to": "c4:tomorrow-0.05",
+"style": "march",
+"bpm": 150,
+"key": 3
+},
+{
+"from": "c4:tomorrow",
+"to": "d1-0.05",
+"style": "dread",
+"gain": 1.2
+},
+{
+"from": "d1",
+"to": "d1:booked-0.05",
+"style": "sneaky"
+},
+{
+"from": "d2",
+"to": "d2.end+0.1",
+"style": "elegy"
+},
+{
+"from": "e1",
+"to": "e1:zero-0.02",
+"style": "drive",
+"bpm": 146,
+"key": -2
+},
+{
+"from": "e4",
+"to": "e5",
+"style": "drive",
+"bpm": 168,
+"key": -4
+},
+{
+"from": "f1",
+"to": "f2-0.05",
+"style": "sneaky"
+},
+{
+"from": "f2",
+"to": "f2.end+0.1",
+"style": "march",
+"bpm": 100
+},
+{
+"from": "f3",
+"to": "g1-0.05",
+"style": "dread"
+},
+{
+"from": "g1",
+"to": "g2-0.05",
+"style": "drive",
+"key": 3,
+"bpm": 136
+},
+{
+"from": "h1",
+"to": "h1:no-0.05",
+"style": "sneaky"
+},
+{
+"from": "h1:no",
+"to": "i1-0.05",
+"style": "drive",
+"bpm": 126
+},
+{
+"from": "i1",
+"to": "i3-0.05",
+"style": "march",
+"key": 3,
+"bpm": 150
+},
+{
+"from": "i3",
+"to": "stop",
+"style": "drive",
+"bpm": 138
+}
+],
+"silence": [
+{
+"from": "e2.end",
+"to": "e4"
+},
+{
+"from": "a2:minus",
+"to": "a3"
+}
+],
+"fx": [
+{
+"at": "start",
+"fx": "whoosh",
+"gain": 0.35
+},
+{
+"at": "start+0.1",
+"fx": "deflate",
+"gain": 0.08,
+"dur": 1.8
+},
+{
+"at": "a1:minus",
+"fx": "boom",
+"gain": 0.5
+},
+{
+"at": "a1:minus",
+"fx": "stamp",
+"gain": 0.5
+},
+{
+"at": "a2-0.05",
+"fx": "scratch",
+"gain": 0.35
+},
+{
+"at": "a2:minus",
+"fx": "thud",
+"gain": 0.5
+},
+{
+"at": "a3-0.05",
+"fx": "whoosh",
+"gain": 0.25
+},
+{
+"at": "a3:paid",
+"fx": "tick",
+"gain": 0.14,
+"times": 10,
+"every": 0.09
+},
+{
+"at": "a3:you",
+"fx": "cash",
+"gain": 0.22
+},
+{
+"at": "a4-0.05",
+"fx": "party",
+"gain": 0.12
+},
+{
+"at": "a4:sofa",
+"fx": "thud",
+"gain": 0.5
+},
+{
+"at": "a4:sofa+0.1",
+"fx": "sad",
+"gain": 0.1
+},
+{
+"at": "b1",
+"fx": "thud",
+"gain": 0.4
+},
+{
+"at": "b1",
+"fx": "wind",
+"gain": 0.1,
+"to": "b1:wells"
+},
+{
+"at": "b1:wells-0.1",
+"fx": "clang",
+"gain": 0.3
+},
+{
+"at": "b1:pumping",
+"fx": "clang",
+"gain": 0.25,
+"times": 2,
+"every": 0.3
+},
+{
+"at": "b1:pumping",
+"fx": "blip",
+"gain": 0.12,
+"times": 5,
+"every": 0.1
+},
+{
+"at": "b2",
+"fx": "whoosh",
+"gain": 0.22
+},
+{
+"at": "b2:touch",
+"fx": "buzz",
+"gain": 0.22
+},
+{
+"at": "b2:touch+0.05",
+"fx": "scratch",
+"gain": 0.25
+},
+{
+"at": "b2:trade",
+"fx": "whoosh",
+"gain": 0.2
+},
+{
+"at": "b2:promise",
+"fx": "ding",
+"gain": 0.16
+},
+{
+"at": "b2:promise+0.1",
+"fx": "pop",
+"gain": 0.2
+},
+{
+"at": "c1",
+"fx": "typew",
+"gain": 0.25,
+"times": 14,
+"every": 0.09
+},
+{
+"at": "c1:real",
+"fx": "stamp",
+"gain": 0.6
+},
+{
+"at": "c1:waiting-0.05",
+"fx": "whoosh",
+"gain": 0.25
+},
+{
+"at": "c1:waiting+0.25",
+"fx": "thud",
+"gain": 0.5
+},
+{
+"at": "c1:cushing",
+"fx": "pop",
+"gain": 0.2
+},
+{
+"at": "c2-0.05",
+"fx": "slide",
+"gain": 0.16
+},
+{
+"at": "c2:flat",
+"fx": "deflate",
+"gain": 0.08,
+"dur": 0.6
+},
+{
+"at": "c3-0.05",
+"fx": "whoosh",
+"gain": 0.25
+},
+{
+"at": "c3:musical",
+"fx": "ding",
+"gain": 0.14,
+"times": 3,
+"every": 0.16
+},
+{
+"at": "c4:tomorrow-0.12",
+"fx": "whoosh",
+"gain": 0.3
+},
+{
+"at": "c4:tomorrow",
+"fx": "boom",
+"gain": 0.5
+},
+{
+"at": "c4:nobody-0.1",
+"fx": "whoosh",
+"gain": 0.3
+},
+{
+"at": "c4:nobody",
+"fx": "typew",
+"gain": 0.25,
+"times": 12,
+"every": 0.07
+},
+{
+"at": "c4:wants",
+"fx": "buzz",
+"gain": 0.22
+},
+{
+"at": "d1+0.1",
+"fx": "up",
+"gain": 0.09
+},
+{
+"at": "d1:three",
+"fx": "ding",
+"gain": 0.16
+},
+{
+"at": "d1:reportedly",
+"fx": "stamp",
+"gain": 0.5,
+"times": 3,
+"every": 0.16
+},
+{
+"at": "d1:booked",
+"fx": "stamp",
+"gain": 0.7
+},
+{
+"at": "d2-0.05",
+"fx": "clang",
+"gain": 0.3
+},
+{
+"at": "d2:bucket",
+"fx": "sad",
+"gain": 0.1
+},
+{
+"at": "e1-0.05",
+"fx": "whoosh",
+"gain": 0.25
+},
+{
+"at": "e1:18",
+"fx": "tick",
+"gain": 0.15,
+"times": 16,
+"every": 0.1
+},
+{
+"at": "e1+1.0",
+"fx": "slide",
+"gain": 0.09,
+"times": 4,
+"every": 0.55
+},
+{
+"at": "e1:zero",
+"fx": "thud",
+"gain": 0.8
+},
+{
+"at": "e1:zero",
+"fx": "clang",
+"gain": 0.25
+},
+{
+"at": "e2-0.2",
+"fx": "pop",
+"gain": 0.25
+},
+{
+"at": "e3+0.15",
+"fx": "snap",
+"gain": 0.18
+},
+{
+"at": "e3+0.40",
+"fx": "snap",
+"gain": 0.25
+},
+{
+"at": "e3+0.58",
+"fx": "snap",
+"gain": 0.32
+},
+{
+"at": "e3+0.70",
+"fx": "snap",
+"gain": 0.38
+},
+{
+"at": "e4",
+"fx": "boom",
+"gain": 1.1,
+"loud": true
+},
+{
+"at": "e4",
+"fx": "riser",
+"gain": 0.25,
+"dur": 1.0,
+"loud": true
+},
+{
+"at": "e4+0.34",
+"fx": "clang",
+"gain": 0.4
+},
+{
+"at": "e4+0.34",
+"fx": "thud",
+"gain": 0.6
+},
+{
+"at": "e4+0.58",
+"fx": "clang",
+"gain": 0.4
+},
+{
+"at": "e4+0.58",
+"fx": "thud",
+"gain": 0.6
+},
+{
+"at": "e4+0.82",
+"fx": "clang",
+"gain": 0.4
+},
+{
+"at": "e4+0.82",
+"fx": "thud",
+"gain": 0.6
+},
+{
+"at": "e5-0.05",
+"fx": "boom",
+"gain": 1.1
+},
+{
+"at": "e5+0.25",
+"fx": "blip",
+"gain": 0.1,
+"times": 5,
+"every": 0.14
+},
+{
+"at": "e5:minus",
+"fx": "stamp",
+"gain": 0.7
+},
+{
+"at": "e5:forty+0.35",
+"fx": "pop",
+"gain": 0.2
+},
+{
+"at": "f1-0.05",
+"fx": "whoosh",
+"gain": 0.25
+},
+{
+"at": "f1",
+"fx": "beep",
+"gain": 0.06,
+"times": 5,
+"every": 0.32
+},
+{
+"at": "f1:show",
+"fx": "buzz",
+"gain": 0.2
+},
+{
+"at": "f2-0.05",
+"fx": "poof",
+"gain": 0.4
+},
+{
+"at": "f2",
+"fx": "fire",
+"gain": 0.1,
+"to": "f2.end+0.1"
+},
+{
+"at": "f2:fine",
+"fx": "ding",
+"gain": 0.2
+},
+{
+"at": "f3",
+"fx": "typew",
+"gain": 0.3,
+"times": 16,
+"every": 0.09
+},
+{
+"at": "f3:82",
+"fx": "stamp",
+"gain": 0.6
+},
+{
+"at": "f3:82+0.1",
+"fx": "cash",
+"gain": 0.2
+},
+{
+"at": "g1-0.05",
+"fx": "whoosh",
+"gain": 0.25
+},
+{
+"at": "g1:37",
+"fx": "cash",
+"gain": 0.25,
+"times": 2,
+"every": 0.4
+},
+{
+"at": "g1:37",
+"fx": "stamp",
+"gain": 0.4
+},
+{
+"at": "g1:just-0.2",
+"fx": "horn",
+"gain": 0.12
+},
+{
+"at": "g1:just",
+"fx": "whoosh",
+"gain": 0.2,
+"times": 5,
+"every": 0.17
+},
+{
+"at": "g1:five",
+"fx": "stamp",
+"gain": 0.6
+},
+{
+"at": "g2-0.05",
+"fx": "slide",
+"gain": 0.12
+},
+{
+"at": "g2:balcony",
+"fx": "clang",
+"gain": 0.35
+},
+{
+"at": "g2:balcony+0.1",
+"fx": "thud",
+"gain": 0.5
+},
+{
+"at": "h1-0.05",
+"fx": "ding",
+"gain": 0.16
+},
+{
+"at": "h1:free",
+"fx": "up",
+"gain": 0.08
+},
+{
+"at": "h1:no",
+"fx": "boom",
+"gain": 0.5
+},
+{
+"at": "h1:no",
+"fx": "buzz",
+"gain": 0.2
+},
+{
+"at": "h1:quarter-0.2",
+"fx": "pop",
+"gain": 0.3
+},
+{
+"at": "h1:tax-0.1",
+"fx": "stamp",
+"gain": 0.45
+},
+{
+"at": "h1:refining-0.1",
+"fx": "blip",
+"gain": 0.2
+},
+{
+"at": "h1:getting-0.1",
+"fx": "pop",
+"gain": 0.3
+},
+{
+"at": "h1:getting",
+"fx": "whoosh",
+"gain": 0.2
+},
+{
+"at": "i1-0.05",
+"fx": "whoosh",
+"gain": 0.2
+},
+{
+"at": "i1:plus-0.4",
+"fx": "up",
+"gain": 0.1
+},
+{
+"at": "i1:plus",
+"fx": "ding",
+"gain": 0.25
+},
+{
+"at": "i1:plus",
+"fx": "stamp",
+"gain": 0.5
+},
+{
+"at": "i2-0.03",
+"fx": "cash",
+"gain": 0.28,
+"times": 2,
+"every": 0.25
+},
+{
+"at": "i2:rich",
+"fx": "pop",
+"gain": 0.3
+},
+{
+"at": "i3-0.05",
+"fx": "whoosh",
+"gain": 0.35
+},
+{
+"at": "i3",
+"fx": "deflate",
+"gain": 0.08,
+"dur": 1.2
+}
+]
+}

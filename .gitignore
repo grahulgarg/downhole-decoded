@@ -5,3 +5,9 @@ studio/**/*.onnx
 studio/**/*.bin
 studio/**/asr/
 studio/**/*.wav
+studio/tools/
+studio/archive/
+studio/reels/*/build/
+studio/engine/demo/build/*
+!studio/engine/demo/build/timing.json
+.claude/settings.local.json

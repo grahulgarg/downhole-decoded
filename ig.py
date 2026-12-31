@@ -150,11 +150,11 @@ def me():
 def cmd_check():
     d = me()
     print(f"Connected to @{d['username']}.")
-    for r in rows():
-        if ready(r):
-            p = problems(r)
-            print(f"  {r['id']}: {'; '.join(p) if p else 'files are fine'}")
-    first = next((r for r in rows() if ready(r)), None)
+    todo = [r for r in rows() if ready(r) and r["id"] not in read_json("published.json")]      # posted videos may be archived
+    for r in todo:
+        p = problems(r)
+        print(f"  {r['id']}: {'; '.join(p) if p else 'files are fine'}")
+    first = next((r for r in todo if not problems(r) and r["id"] in read_json("approvals.json")), None)
     if first:
         print(f"  Media address: {media_url(first['video'])} works")
 

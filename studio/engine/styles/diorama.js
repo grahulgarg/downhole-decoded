@@ -1,0 +1,21 @@
+// Style "diorama": a tabletop 3D model of the ground, cut open, with soft studio light. For maps, wells, rigs, reservoirs and disasters.
+// In scenes.js: const D=await stage(); then in draw(): D.frame(c,t,()=>{move things; D.look([x,y,z],[tx,ty,tz],fov)})
+import * as T from 'three'; import {W,H,rnd,cl,lerp} from 'kit'
+export {T}
+export const M=(col,o={})=>new T.MeshStandardMaterial({color:col,roughness:.75,metalness:0,...o})
+export const glowM=(col,k=2)=>new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:k,roughness:.6})
+export function stage({sky='#f2c9a1',fog=null,sun=[6,11,7],w=W,h=H}={}){const cv=new OffscreenCanvas(w,h),R=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setSize(w,h,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15
+ const S=new T.Scene();S.background=new T.Color(sky);if(fog)S.fog=new T.Fog(fog[0],fog[1],fog[2]);const C=new T.PerspectiveCamera(32,w/h,.1,200);S.add(new T.HemisphereLight('#fff3e0','#6b5a7a',1.5));const L=new T.DirectionalLight('#fff0d8',3.2);L.position.set(...sun);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-10,right:10,top:10,bottom:-14,far:50});L.shadow.bias=-.0004;L.shadow.normalBias=.03;S.add(L)
+ const f=new T.DirectionalLight('#9cc4ff',.7);f.position.set(-7,3,5);S.add(f)
+ return{S,C,R,sun:L,add:(...o)=>{S.add(...o);return o[0]},look(p,q,fov=32){C.position.set(...p);C.fov=fov;C.updateProjectionMatrix();C.lookAt(...q)},frame(c,t,f){f&&f(t);R.render(S,C);c.drawImage(cv,0,0,W,H)},
+  to2d(p){const v=new T.Vector3(...p).project(C);return[(v.x+1)*W/2,(1-v.y)*H/2]}}}                                  // where a 3D point lands on the picture: for 2D labels and faces
+export const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,typeof m==='string'?M(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o}
+export const box=(w,h,d,m,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z), cyl=(r,h,m,x,y,z,r2=r,n=28)=>mesh(new T.CylinderGeometry(r2,r,h,n),m,x,y,z), ball=(r,m,x,y,z)=>mesh(new T.SphereGeometry(r,28,20),m,x,y,z)
+// block of ground with wavy layers. layers: [[thickness,colour],...] from the top down; the top surface is y=0
+export function ground(w,d,layers,wave=.12){const g=new T.Group();let y=0;const f=(x,k)=>wave*Math.sin(x*1.1+k*1.7)*(k?1:0);layers.forEach(([th,col],k)=>{const n=40,s=new T.Shape();for(let i=0;i<=n;i++){const x=-w/2+w*i/n;i?s.lineTo(x,y+f(x,k)):s.moveTo(x,y+f(x,k))}for(let i=n;i>=0;i--){const x=-w/2+w*i/n;s.lineTo(x,y-th+(k<layers.length-1?f(x,k+1):0))}const m=mesh(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),col,0,0,-d/2);g.add(m);y-=th});g.userData.depth=-y;return g}
+export const water=(w,d,h=.5,col='#2b9fc4')=>{const m=box(w,h,d,new T.MeshPhysicalMaterial({color:col,roughness:.12,transparent:true,opacity:.82}),0,-h/2,0);m.castShadow=false;return m}
+const bar=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(r,r,A.distanceTo(B),8),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return o}
+export function derrick(h=2.4,w=.5,col='#d8452e'){const g=new T.Group(),m=M(col),n=6,p=(i,q)=>{const k=i/n,s=lerp(w,w*.22,k);return[q[0]*s,h*k,q[1]*s]},Q=[[-1,-1],[1,-1],[1,1],[-1,1]];Q.forEach((q,j)=>{g.add(bar(p(0,q),p(n,q),.035,m));const r=Q[(j+1)%4];for(let i=0;i<n;i++){g.add(bar(p(i,q),p(i+1,r),.018,m),bar(p(i+1,q),p(i+1,r),.02,m))}});g.add(box(.34,.12,.34,m,0,h+.05,0));return g}
+export function rig(col='#e2552f'){const g=new T.Group();for(const x of[-.9,.9])for(const z of[-.7,.7])g.add(cyl(.09,2.6,'#e8e2d4',x,-.2,z));g.add(box(2.3,.22,1.9,'#efe6d2',0,1.1,0),box(.7,.6,.7,'#ffffff',-.7,1.5,.4),box(.8,.35,.5,'#2f6f8f',.65,1.4,.55));const d=derrick(2,.4,col);d.position.set(.1,1.2,-.25);g.add(d);return g}
+export const pipe=(pts,r,m)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),90,r,14),m)
+export function puffs(n,m,r=.3){const g=new T.Group();for(let i=0;i<n;i++)g.add(ball(r*(.6+.8*rnd(i,3)),m));g.userData.rise=(t,h=3,spread=1,sp=.4)=>g.children.forEach((o,i)=>{const p=((t*sp+i/n)%1+1)%1;o.position.set((rnd(i,1)-.5)*spread*p*2,h*p,(rnd(i,2)-.5)*spread*p*2);o.scale.setScalar(.3+1.3*p*(1-p*.5))});return g}

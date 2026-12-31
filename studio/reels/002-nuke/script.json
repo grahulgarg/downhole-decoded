@@ -1,0 +1,38 @@
+{
+ "id": "002", "slug": "nuke", "title": "They put out a fire with a nuclear bomb", "style": "poster",
+ "cast": {
+  "N": {"voice": "bm_george", "speed": 1.26, "pitch": 1.0, "color": "#ffc62e"},
+  "F": {"voice": "af_bella", "speed": 1.05, "pitch": 1.12, "color": "#ff8a3c"},
+  "O": {"voice": "am_onyx", "speed": 1.05, "pitch": 0.88, "color": "#ff5a4d"},
+  "W": {"voice": "am_puck", "speed": 1.15, "pitch": 1.15, "color": "#7fe0d0"}
+ },
+ "lines": [
+  {"id":"a1","who":"N","say":"In nineteen sixty-six, the Soviets put out a fire","show":"In 1966, the Soviets put out a FIRE","gap":0.05,"fact":"F1"},
+  {"id":"a2","who":"N","say":"with a nuclear bomb.","show":"with a NUCLEAR BOMB.","gap":0.12,"fact":"F1"},
+  {"id":"a3","who":"F","say":"I'm sorry, with a what?","show":"I'm sorry, with a WHAT?","gap":0.12,"fact":"joke"},
+  {"id":"a4","who":"N","say":"And it worked.","show":"And it WORKED.","gap":0.25,"fact":"F1"},
+  {"id":"b1","who":"N","say":"Uzbekistan, nineteen sixty-three. Two and a half kilometres down, a gas well blows out.","show":"Uzbekistan, 1963. Two and a half kilometres down, a gas well BLOWS OUT.","gap":0.15,"fact":"F2"},
+  {"id":"b2","who":"N","say":"Every day, it burns enough gas for an entire city.","show":"Every day, it burns enough gas for an ENTIRE CITY.","gap":0.12,"fact":"F3"},
+  {"id":"b3","who":"F","say":"I am the city now.","show":"I AM the city now.","gap":0.25,"fact":"joke"},
+  {"id":"c1","who":"N","say":"They fight it for almost three years.","show":"They fight it for almost THREE YEARS.","gap":0.1,"fact":"F4"},
+  {"id":"c2","who":"F","say":"Two birthdays. Zero presents.","show":"Two birthdays. ZERO presents.","gap":0.2,"fact":"joke"},
+  {"id":"c3","who":"N","say":"And you can't just blow it out. The gas is poisonous. No flame, and you get a giant toxic cloud.","show":"And you can't just blow it out. The gas is POISONOUS. No flame, and you get a giant TOXIC cloud.","gap":0.12,"fact":"F5"},
+  {"id":"c4","who":"N","say":"You have to close the hole itself.","show":"You have to close the HOLE itself.","gap":0.25,"fact":"F6"},
+  {"id":"d1","who":"O","say":"What if we squeeze it shut?","show":"What if we SQUEEZE it shut?","gap":0.12,"fact":"F6"},
+  {"id":"d2","who":"W","say":"Great! With what?","show":"Great! With what?","gap":0.95,"fact":"joke"},
+  {"id":"d3","who":"W","say":"Oh no.","show":"Oh no.","gap":0.15,"fact":"joke"},
+  {"id":"d4","who":"N","say":"Thirty kilotons. Double Hiroshima.","show":"30 kilotons. DOUBLE Hiroshima.","gap":0.3,"fact":"F7"},
+  {"id":"e1","who":"N","say":"They drill a second, slanted hole. It stops about thirty-five metres from the first.","show":"They drill a second, SLANTED hole. It stops about 35 METRES from the first.","gap":0.12,"fact":"F8"},
+  {"id":"e2","who":"N","say":"It's so hot down there, they have to cool the hole. For the bomb's safety.","show":"It's so hot down there, they have to COOL the hole. For the BOMB'S safety.","gap":0.35,"fact":"F9"},
+  {"id":"f0","who":"X","gap":1.5,"fact":"joke"},
+  {"id":"f1","who":"X","gap":1.9,"fact":"F1"},
+  {"id":"f2","who":"N","say":"The blast shoves the rock sideways and pinches the well shut, like a straw.","show":"The blast shoves the rock sideways and PINCHES the well shut, like a STRAW.","gap":0.12,"fact":"F6"},
+  {"id":"f3","who":"F","say":"Is it... cold in here?","show":"Is it... COLD in here?","gap":0.3,"fact":"joke"},
+  {"id":"f4","who":"N","say":"Twenty-three seconds later, it's dead.","show":"23 SECONDS later, it's DEAD.","gap":0.4,"fact":"F1"},
+  {"id":"g1","who":"N","say":"So they did it four more times. Three worked.","show":"So they did it FOUR more times. Three worked.","gap":0.1,"fact":"F10"},
+  {"id":"g2","who":"N","say":"The last one may have missed.","show":"The last one may have MISSED.","gap":0.1,"fact":"F11"},
+  {"id":"g3","who":"W","say":"How do you miss with a nuke?!","show":"How do you MISS with a NUKE?!","gap":0.2,"fact":"joke"},
+  {"id":"g4","who":"N","say":"Radiation at the surface? None, said the people with the bombs.","show":"Radiation at the surface? NONE, said the people with the bombs.","gap":0.25,"fact":"F12"},
+  {"id":"h1","who":"N","say":"And that's how,","show":"And that's how,","gap":0.02,"fact":"F1"}
+ ]
+}

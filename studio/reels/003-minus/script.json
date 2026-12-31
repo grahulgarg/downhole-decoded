@@ -1,0 +1,238 @@
+{
+ "id": "003",
+ "slug": "minus",
+ "title": "The day oil cost less than nothing",
+ "style": "charts",
+ "cast": {
+  "N": {
+   "voice": "bm_george",
+   "speed": 1.29,
+   "pitch": 1.0,
+   "color": "#ffd23f"
+  },
+  "B": {
+   "voice": "bf_emma",
+   "speed": 1.08,
+   "pitch": 1.1,
+   "color": "#ff9a3d"
+  },
+  "T": {
+   "voice": "am_puck",
+   "speed": 1.15,
+   "pitch": 1.08,
+   "color": "#5fe3ff"
+  },
+  "C": {
+   "voice": "am_onyx",
+   "speed": 1.08,
+   "pitch": 0.92,
+   "color": "#4dffa6"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "N",
+   "say": "In twenty twenty, a barrel of oil cost minus thirty-seven dollars.",
+   "show": "In 2020, a barrel of oil cost MINUS 37 dollars.",
+   "gap": 0.08,
+   "fact": "F1"
+  },
+  {
+   "id": "a2",
+   "who": "B",
+   "say": "Excuse me. Minus?",
+   "show": "Excuse me. MINUS?",
+   "gap": 0.1,
+   "fact": "joke"
+  },
+  {
+   "id": "a3",
+   "who": "N",
+   "say": "They paid you to take it away.",
+   "show": "They paid YOU to take it away.",
+   "gap": 0.08,
+   "fact": "F2"
+  },
+  {
+   "id": "a4",
+   "who": "B",
+   "say": "Like an old sofa?!",
+   "show": "Like an old SOFA?!",
+   "gap": 0.22,
+   "fact": "joke"
+  },
+  {
+   "id": "b1",
+   "who": "N",
+   "say": "A pandemic had stopped the world. The wells kept pumping.",
+   "show": "A pandemic had stopped the world. The wells kept PUMPING.",
+   "gap": 0.15,
+   "fact": "F3"
+  },
+  {
+   "id": "b2",
+   "who": "N",
+   "say": "Most oil traders never touch oil. They trade a promise.",
+   "show": "Most oil traders never TOUCH oil. They trade a PROMISE.",
+   "gap": 0.1,
+   "fact": "F4"
+  },
+  {
+   "id": "c1",
+   "who": "N",
+   "say": "One contract: a thousand real barrels, waiting in Cushing, Oklahoma.",
+   "show": "One contract: 1,000 REAL barrels, waiting in Cushing, Oklahoma.",
+   "gap": 0.1,
+   "fact": "F5"
+  },
+  {
+   "id": "c2",
+   "who": "T",
+   "say": "I live in a flat.",
+   "show": "I live in a FLAT.",
+   "gap": 0.15,
+   "fact": "joke"
+  },
+  {
+   "id": "c3",
+   "who": "N",
+   "say": "So you sell before the last day. Musical chairs.",
+   "show": "So you sell before the LAST DAY. MUSICAL CHAIRS.",
+   "gap": 0.1,
+   "fact": "F6"
+  },
+  {
+   "id": "c4",
+   "who": "N",
+   "say": "But the last day is tomorrow. And nobody wants the chair.",
+   "show": "But the last day is TOMORROW. And nobody wants the chair.",
+   "gap": 0.15,
+   "fact": "F6"
+  },
+  {
+   "id": "d1",
+   "who": "N",
+   "say": "The tanks were three quarters full. The rest was reportedly booked.",
+   "show": "The tanks were THREE QUARTERS full. The rest was reportedly BOOKED.",
+   "gap": 0.1,
+   "fact": "F7"
+  },
+  {
+   "id": "d2",
+   "who": "B",
+   "say": "Rejected. By a bucket.",
+   "show": "Rejected. By a BUCKET.",
+   "gap": 0.2,
+   "fact": "joke"
+  },
+  {
+   "id": "e1",
+   "who": "N",
+   "say": "The day starts near eighteen dollars. At eight minutes past two, it hits zero.",
+   "show": "The day starts near 18 dollars. At 8 minutes past two, it hits ZERO.",
+   "gap": 0.1,
+   "fact": "F9"
+  },
+  {
+   "id": "e2",
+   "who": "T",
+   "say": "Relax. It can't go below zero.",
+   "show": "Relax. It can't go BELOW zero.",
+   "gap": 0.05,
+   "fact": "joke"
+  },
+  {
+   "id": "e3",
+   "who": "X",
+   "gap": 0.85,
+   "fact": "joke"
+  },
+  {
+   "id": "e4",
+   "who": "X",
+   "gap": 1.05,
+   "fact": "F10"
+  },
+  {
+   "id": "e5",
+   "who": "N",
+   "say": "Twenty-one minutes later: minus forty.",
+   "show": "21 minutes later: MINUS FORTY.",
+   "gap": 0.2,
+   "fact": "F10"
+  },
+  {
+   "id": "f1",
+   "who": "N",
+   "say": "One broker's software couldn't show prices below zero.",
+   "show": "One broker's software couldn't SHOW prices below zero.",
+   "gap": 0.1,
+   "fact": "F11"
+  },
+  {
+   "id": "f2",
+   "who": "C",
+   "say": "Everything is fine.",
+   "show": "Everything is FINE.",
+   "gap": 0.15,
+   "fact": "joke"
+  },
+  {
+   "id": "f3",
+   "who": "N",
+   "say": "It had to give back eighty-two million dollars.",
+   "show": "It had to give back 82 MILLION dollars.",
+   "gap": 0.15,
+   "fact": "F12"
+  },
+  {
+   "id": "g1",
+   "who": "N",
+   "say": "One contract now pays you thirty-seven thousand dollars. You just need room for five tanker trucks of oil.",
+   "show": "One contract now pays you 37 THOUSAND dollars. You just need room for FIVE tanker trucks of oil.",
+   "gap": 0.1,
+   "fact": "F13"
+  },
+  {
+   "id": "g2",
+   "who": "T",
+   "say": "I do have a balcony.",
+   "show": "I do have a BALCONY.",
+   "gap": 0.2,
+   "fact": "joke"
+  },
+  {
+   "id": "h1",
+   "who": "N",
+   "say": "Was petrol free? No. Crude was only a quarter of the price. The rest: tax, refining, and getting it to you.",
+   "show": "Was petrol FREE? No. Crude was only a QUARTER of the price. The rest: TAX, refining, and getting it to you.",
+   "gap": 0.15,
+   "fact": "F16"
+  },
+  {
+   "id": "i1",
+   "who": "N",
+   "say": "Next day? Plus ten dollars.",
+   "show": "Next day? PLUS ten dollars.",
+   "gap": 0.08,
+   "fact": "F17"
+  },
+  {
+   "id": "i2",
+   "who": "B",
+   "say": "I'm rich!",
+   "show": "I'm RICH!",
+   "gap": 0.1,
+   "fact": "joke"
+  },
+  {
+   "id": "i3",
+   "who": "N",
+   "say": "Not bad, considering",
+   "show": "Not bad, considering",
+   "gap": 0.02,
+   "fact": "F1"
+  }
+ ]
+}
